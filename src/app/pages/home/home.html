@@ -2,9 +2,9 @@
 
 <div class="container mt-5 pt-5">
   <section class="py-5 text-center bg-light rounded shadow-sm">
-    <h1 class="display-6">Welcome to <strong>Nest</strong></h1>
-    <p class="lead">A curated store of beautiful, useful things. Fast shipping, thoughtful packaging.</p>
-    <p><a class="btn btn-primary btn-lg" routerLink="Store">Shop the Store</a></p>
+    <h1 class="display-6">Welcome to <strong>BookNest</strong></h1>
+    <p class="lead">Your destination for discovering great books. Fast shipping, carefully packaged with love for readers.</p>
+    <p><a class="btn btn-primary btn-lg" routerLink="Store">Browse Our Books</a></p>
   </section>
 
   <section class="mt-4">
@@ -13,15 +13,15 @@
         <div class="card h-100">
           <div class="card-body">
             <h5 class="card-title">Free Shipping</h5>
-            <p class="card-text">Enjoy complimentary shipping on orders over $50.</p>
+            <p class="card-text">Enjoy complimentary shipping on orders over $50. Your books delivered safely to your door.</p>
           </div>
         </div>
       </div>
       <div class="col-md-4">
         <div class="card h-100">
           <div class="card-body">
-            <h5 class="card-title">Sustainable Picks</h5>
-            <p class="card-text">We select items with eco-friendly materials and mindful design.</p>
+            <h5 class="card-title">Curated Collections</h5>
+            <p class="card-text">Expertly selected books across genres. From bestsellers to rare finds, we've got you covered.</p>
           </div>
         </div>
       </div>
@@ -29,7 +29,7 @@
         <div class="card h-100">
           <div class="card-body">
             <h5 class="card-title">Secure Checkout</h5>
-            <p class="card-text">Safe and encrypted payment options you can trust.</p>
+            <p class="card-text">Safe and encrypted payment options you can trust. Your information is always protected.</p>
           </div>
         </div>
       </div>
@@ -37,7 +37,7 @@
   </section>
 
   <section class="mt-5">
-    <h3 class="mb-3">Featured Products</h3>
+    <h3 class="mb-3">Featured Books</h3>
     <app-card></app-card>
   </section>
 
@@ -46,14 +46,16 @@
     <div class="row align-items-center">
       <div class="col-md-6">
         <h4>Stay Updated</h4>
-        <p>Sign up for product drops and special offers.</p>
+        <p>Sign up for our newsletter to receive book recommendations, author spotlights, and exclusive deals.</p>
       </div>
       <div class="col-md-6">
         <form class="d-flex" (submit)="onSubscribe($event)">
           <input class="form-control me-2" type="email" placeholder="Email address" required>
           <button class="btn btn-outline-primary" type="submit">Subscribe</button>
         </form>
-        <div *ngIf="subscribed" class="alert alert-success mt-3 mb-0">Thanks for subscribing — check your inbox!</div>
+        @if (subscribed) {
+          <div class="alert alert-success mt-3 mb-0">Thanks for subscribing — check your inbox!</div>
+        }
       </div>
     </div>
   </section>

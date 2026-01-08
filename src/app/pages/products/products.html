@@ -1,35 +1,141 @@
 <div class="container py-5">
-  @if (product) {
-  <div class="row">
-    <div class="col-lg-6">
-      <img [src]="product.image" alt="{{ product.title }}" class="img-fluid rounded" />
+  @if (loading) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="text-muted fs-5 mt-3">Loading book details...</p>
     </div>
-    <div class="col-lg-6">
-      <h1 class="fw-bold mb-3">{{ product.title }}</h1>
-      <p class="text-muted fs-5 mb-4">Category: {{ product.category }}</p>
+  } @else if (product) {
+    <div class="row">
+      <div class="col-lg-5 mb-4 mb-lg-0">
+        <img [src]="product.image" alt="{{ product.title }}" class="img-fluid rounded shadow-lg" style="max-height: 600px; width: 100%; object-fit: contain;" />
+      </div>
+      <div class="col-lg-7">
+        <h1 class="fw-bold mb-3">{{ product.title }}</h1>
+        
+        @if (product.authors && product.authors.length > 0) {
+          <p class="fs-5 mb-3">
+            <strong>Author(s):</strong> 
+            <span class="text-muted">{{ product.authors.join(', ') }}</span>
+          </p>
+        } @else if (product.author) {
+          <p class="fs-5 mb-3">
+            <strong>Author:</strong> 
+            <span class="text-muted">{{ product.author }}</span>
+          </p>
+        }
 
-      <div class="mb-4">
-        <h3 class="text-primary fw-bold">${{  product.price }}</h3>
-        <div class="d-flex align-items-center gap-2">
-          <span class="badge bg-success">Rating: {{ product.rating?.rate }}/5</span>
-          <span class="text-muted">({{ product.rating?.count }} reviews)</span>
+        <div class="mb-4">
+          <h2 class="text-primary fw-bold mb-3">${{ product.price }}</h2>
+          @if (product.averageRating) {
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="d-flex align-items-center">
+                @for (star of [1,2,3,4,5]; track star) {
+                  <svg width="20" height="20" [attr.fill]="star <= product.averageRating ? '#ffc107' : '#e0e0e0'" viewBox="0 0 24 24">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                }
+              </div>
+              <span class="badge bg-warning text-dark fs-6">{{ product.averageRating }}/5</span>
+              <span class="text-muted">({{ product.ratingsCount }} reviews)</span>
+            </div>
+          }
         </div>
-      </div>
 
-      <p class="fs-5 text-muted lh-lg mb-4">
-        {{ product.description }}
-      </p>
+        <div class="book-details mb-4 p-3 bg-light rounded">
+          <h5 class="mb-3 fw-bold">Book Details</h5>
+          <div class="row g-3">
+            @if (product.publisher && product.publisher !== 'Not specified') {
+              <div class="col-md-6">
+                <strong>Publisher:</strong> <span class="text-muted">{{ product.publisher }}</span>
+              </div>
+            }
+            @if (product.publishedDate && product.publishedDate !== 'Not available') {
+              <div class="col-md-6">
+                <strong>Published:</strong> <span class="text-muted">{{ product.publishedDate }}</span>
+              </div>
+            }
+            @if (product.pageCount && product.pageCount !== 'N/A') {
+              <div class="col-md-6">
+                <strong>Pages:</strong> <span class="text-muted">{{ product.pageCount }}</span>
+              </div>
+            }
+            @if (product.language && product.language !== 'Not specified') {
+              <div class="col-md-6">
+                <strong>Language:</strong> <span class="text-muted">{{ product.language.toUpperCase() }}</span>
+              </div>
+            }
+            @if (product.isbn && product.isbn !== 'N/A') {
+              <div class="col-md-6">
+                <strong>ISBN:</strong> <span class="text-muted">{{ product.isbn }}</span>
+              </div>
+            }
+            @if (product.categories && product.categories.length > 0) {
+              <div class="col-12">
+                <strong>Categories:</strong> 
+                <div class="mt-2">
+                  @for (category of product.categories; track category) {
+                    <span class="badge bg-secondary me-2 mb-2">{{ category }}</span>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
 
-      <div class="d-flex gap-3">
-        <button class="btn btn-primary btn-lg flex-grow-1">Add to Cart</button>
-        <button class="btn btn-outline-secondary btn-lg flex-grow-1">Add to Wishlist</button>
+        <div class="description-section mb-4">
+          <h5 class="mb-3 fw-bold">Description</h5>
+          <p class="fs-6 text-muted lh-lg">
+            {{ product.fullDescription || product.description || 'No description available for this book.' }}
+          </p>
+        </div>
+
+        <div class="d-flex gap-3 mb-4">
+          <button class="btn btn-primary btn-lg flex-grow-1">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" class="me-2">
+              <path d="M7 18c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM1 2v2h2l3.6 7.59-1.35 2.45c-.15.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12L8.1 13h7.45c.75 0 1.41-.41 1.75-1.03L21.7 4H5.21l-.94-2H1zm16 16c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+            </svg>
+            Add to Cart
+          </button>
+          @if (isInWishlist()) {
+            <button class="btn btn-danger btn-lg flex-grow-1" (click)="toggleWishlist()">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" class="me-2">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              Remove from Wishlist
+            </button>
+          } @else {
+            <button class="btn btn-outline-danger btn-lg flex-grow-1" (click)="toggleWishlist()">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="me-2">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              Add to Wishlist
+            </button>
+          }
+        </div>
+
+        @if (product.previewLink || product.infoLink) {
+          <div class="d-flex gap-2">
+            @if (product.previewLink) {
+              <a [href]="product.previewLink" target="_blank" class="btn btn-outline-primary">
+                Preview Book
+              </a>
+            }
+            @if (product.infoLink) {
+              <a [href]="product.infoLink" target="_blank" class="btn btn-outline-info">
+                More Info
+              </a>
+            }
+          </div>
+        }
       </div>
     </div>
-  </div>
-  } 
-  @else {
-  <div class="text-center py-5">
-    <p class="text-muted fs-5">Loading product details...</p>
-  </div>
+  } @else {
+    <div class="text-center py-5">
+      <h3 class="text-muted mb-3">Book not found</h3>
+      <p class="text-muted">The book you're looking for doesn't exist or couldn't be loaded.</p>
+      <a routerLink="/Store" class="btn btn-primary mt-3">Browse Books</a>
+    </div>
   }
 </div>
